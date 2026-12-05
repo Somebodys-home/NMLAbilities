@@ -93,7 +93,6 @@ public class ExpertiseLoadoutMenu extends Menu {
                                 }
                             }
 
-                            inventory.setItem(slot, addEnchantmentGlint(inventory.getItem(slot)));
                             player.playSound(player, Sound.BLOCK_NOTE_BLOCK_IRON_XYLOPHONE, 1f, 1f);
                         } else if (leftClicks == 2) { // second click selects the second item to be swapped
                             if (slot == 11) {
@@ -204,11 +203,5 @@ public class ExpertiseLoadoutMenu extends Menu {
                 )
         ));
         inventory.setItem(35, ItemCreator.createBackoutButton());
-    }
-
-    private ItemStack addEnchantmentGlint(ItemStack itemStack) {
-//        itemStack.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-//        itemStack.addEnchantment(Enchantment.KNOCKBACK, 1);
-        return itemStack;
     }
 }
