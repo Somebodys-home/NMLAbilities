@@ -81,25 +81,28 @@ public class AbilityListener implements Listener {
                 return;
             }
 
-            // weapon check
-            if (!AbilityItemManager.isHoldingWeaponForAbility(player, ability)) {
-                player.sendMessage("§c⚠ §nRequirements not met!§r§c ⚠");
-                return;
+            // weapon check (ignore if were turning off a toggleable ability)
+            if (!AbilityItemManager.isToggleable(ability) || !AbilityItemManager.getToggleState(ability)) {
+                if (!AbilityItemManager.isHoldingWeaponForAbility(player, ability)) {
+                    player.sendMessage("§c⚠ §nRequirements not met!§r§c ⚠");
+                    return;
+                }
             }
 
-            if (AbilityItemManager.isToggleable(ability)) { // if it's a toggleable ability
+            // if it's a toggleable ability
+            if (AbilityItemManager.isToggleable(ability)) {
                 boolean eventualToggleState = !AbilityItemManager.getToggleState(ability);
 
                 if (eventualToggleState) { // if it will be turned on, energy check
                     if (AbilityItemManager.getRequiredEnergy(ability) <= currentEnergy) {
+                        Bukkit.getPluginManager().callEvent(new UseAbilityEvent(player, ability, "expertise", true));
                         AbilityItemManager.setToggleState(ability, true);
-                        Bukkit.getPluginManager().callEvent(new UseAbilityEvent(player, ability, "expertise"));
                     } else {
                         player.sendMessage("§c⚠ §nNot enough energy!§r§c ⚠");
                     }
                 } else { // if it will be turned off, put on cooldown
                     AbilityItemManager.setToggleState(ability, false);
-                    Bukkit.getPluginManager().callEvent(new UseAbilityEvent(player, ability, "expertise"));
+                    Bukkit.getPluginManager().callEvent(new UseAbilityEvent(player, ability, "expertise", false));
                     CooldownManager.putOnSoftCooldown(player, newSlot, AbilityItemManager.getCooldown(ability));
                 }
             } else { // if it isn't a toggleable

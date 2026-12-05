@@ -83,7 +83,7 @@ public class ExpertiseAbilityMenuTemplate extends Menu {
                 List.of(
                         "",
                         "§c§lDamages:",
-                        "  §7- §r§f§n(#)% Weapon Damage \uD83D\uDDE1§r§f =§r§7 % of your damages",
+                        "  §7- §r§f§n(#)% Weapon Damage \uD83D\uDDE1§r§f =§r§7 % of all your damages",
                         "  §7- §b§nElemental Damage (#x)§r§f =§r§7 your damage for that element",
                         "      §8§o- Elemental damage multipliers override",
                         "        §8§oweapon damage multipliers",
@@ -92,7 +92,9 @@ public class ExpertiseAbilityMenuTemplate extends Menu {
                         "  §7- Gloves require both hands",
                         "  §7- Shields can be held in either hand",
                         "  §7- You can't use abilities while guarding",
-                        "  §7- Bows require a quiver"
+                        "  §7- Bows require a quiver",
+                        "  §7- Toggling on an ability requires weapons,",
+                        "     §7toggling off doesnt"
                 )
         );
 

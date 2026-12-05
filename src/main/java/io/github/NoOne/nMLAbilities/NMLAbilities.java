@@ -53,7 +53,7 @@ public class NMLAbilities extends JavaPlugin {
     @Override
     public void onDisable() {
         for (Player player : getServer().getOnlinePlayers()) {
-            AbilityEffectsTracker.removeAllOngoingAbilityEffects(player, statConfigManager.getStats(player.getUniqueId()));
+            AbilityEffectsTracker.removeAllOngoingAbilityEffects(player);
         }
 
         AbilityEffectsTracker.removeAllDisplays();

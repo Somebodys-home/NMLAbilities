@@ -1,19 +1,20 @@
 package io.github.NoOne.nMLAbilities.abilitySystem.abilityEffects;
 
 import io.github.NoOne.nMLAbilities.NMLAbilities;
-import io.github.NoOne.nMLPlayerStats.statSystem.PlayerStat;
-import io.github.NoOne.nMLPlayerStats.statSystem.StatChangeEvent;
-import io.github.NoOne.nMLPlayerStats.statSystem.Stats;
-import org.bukkit.Bukkit;
+import io.github.NoOne.nMLEffects.CustomEffect;
+import io.github.NoOne.nMLEffects.CustomEffectTracker;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.UUID;
 
 public class AbilityEffectsTracker {
     private static HashMap<UUID, ArrayList<OngoingAbilityEffect>> ongoingAbilityEffects = new HashMap<>();
-    private static ArrayList<Display> displays = new ArrayList<>();
+    private static ArrayList<Display> displays = new ArrayList<>(); // for display entities that abilities create
 
     public static void startDisplayTracker() {
         new BukkitRunnable() {
@@ -27,8 +28,8 @@ public class AbilityEffectsTracker {
     public static void addOngoingAbilityEffect(NMLAbilities nmlAbilities, Player player, OngoingAbilityEffect ongoingAbilityEffect) {
         ArrayList<OngoingAbilityEffect> arrayList = ongoingAbilityEffects.getOrDefault(player.getUniqueId(), new ArrayList<>());
 
-        for (Map.Entry<PlayerStat, Double> entry : ongoingAbilityEffect.statChanges().entrySet()) {
-            Bukkit.getServer().getPluginManager().callEvent(new StatChangeEvent(player, entry.getKey(), entry.getValue()));
+        for (CustomEffect customEffect : ongoingAbilityEffect.effects()) {
+            CustomEffectTracker.addCustomEffect(player, customEffect);
         }
 
         ongoingAbilityEffect.abilityEffect().runTaskTimer(nmlAbilities, ongoingAbilityEffect.delay(), ongoingAbilityEffect.period());
@@ -48,8 +49,8 @@ public class AbilityEffectsTracker {
             if (ongoingAbilityEffect.abilityEffectName().equals(abilityEffectName)) {
                 ongoingAbilityEffect.abilityEffect().cancel();
 
-                for (Map.Entry<PlayerStat, Double> entry : ongoingAbilityEffect.statChanges().entrySet()) {
-                    Bukkit.getServer().getPluginManager().callEvent(new StatChangeEvent(player, entry.getKey(), -entry.getValue()));
+                for (CustomEffect customEffect : ongoingAbilityEffect.effects()) {
+                    CustomEffectTracker.removeCustomEffect(player, customEffect);
                 }
 
                 iterator.remove();
@@ -57,7 +58,7 @@ public class AbilityEffectsTracker {
         }
     }
 
-    public static void removeAllOngoingAbilityEffects(Player player, Stats stats) {
+    public static void removeAllOngoingAbilityEffects(Player player) {
         if (!ongoingAbilityEffects.containsKey(player.getUniqueId())) return;
 
         ArrayList<OngoingAbilityEffect> ongoingAbilityEffectArrayList = ongoingAbilityEffects.get(player.getUniqueId());
@@ -67,8 +68,8 @@ public class AbilityEffectsTracker {
             OngoingAbilityEffect ongoingAbilityEffect = iterator.next();
             ongoingAbilityEffect.abilityEffect().cancel();
 
-            for (Map.Entry<PlayerStat, Double> entry : ongoingAbilityEffect.statChanges().entrySet()) {
-                stats.removeFromStat(entry.getKey(), entry.getValue());
+            for (CustomEffect customEffect : ongoingAbilityEffect.effects()) {
+                CustomEffectTracker.removeCustomEffect(player, customEffect);
             }
 
             iterator.remove();

@@ -13,12 +13,22 @@ public class UseAbilityEvent extends Event implements Cancellable {
     private Player player;
     private ItemStack ability;
     private String abilityClass; // for if the ability is an expertise or style ability
+    private boolean toggleState; // the toggle state the ability is being turned into
     private boolean cancelled;
+
+    public UseAbilityEvent(@NotNull Player player, ItemStack ability, String abilityClass, boolean toggleState) {
+        this.player = player;
+        this.ability = ability;
+        this.abilityClass = abilityClass;
+        this.toggleState = toggleState;
+        cancelled = false;
+    }
 
     public UseAbilityEvent(@NotNull Player player, ItemStack ability, String abilityClass) {
         this.player = player;
         this.ability = ability;
         this.abilityClass = abilityClass;
+        toggleState = false;
         cancelled = false;
     }
 
@@ -43,6 +53,10 @@ public class UseAbilityEvent extends Event implements Cancellable {
         return abilityClass;
     }
 
+    public boolean isToggleState() {
+        return toggleState;
+    }
+
     @Override
     public boolean isCancelled() {
         return cancelled;
@@ -52,4 +66,5 @@ public class UseAbilityEvent extends Event implements Cancellable {
     public void setCancelled(boolean b) {
         cancelled = b;
     }
+
 }

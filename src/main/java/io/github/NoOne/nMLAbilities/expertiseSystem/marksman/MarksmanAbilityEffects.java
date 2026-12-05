@@ -4,6 +4,7 @@ import io.github.NoOne.nMLAbilities.abilitySystem.abilityEffects.AbilityEffectsH
 import io.github.NoOne.nMLAbilities.abilitySystem.abilityEffects.AbilityEffectsTracker;
 import io.github.NoOne.nMLAbilities.abilitySystem.abilityEffects.OngoingAbilityEffect;
 import io.github.NoOne.nMLDamages.enums.DamageType;
+import io.github.NoOne.nMLEffects.CustomEffect;
 import io.github.NoOne.nMLEnergy.EnergyManager;
 import io.github.NoOne.nMLPlayerStats.statSystem.PlayerStat;
 import io.github.NoOne.nMLWeapons.ArrowTracker;
@@ -17,6 +18,7 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class MarksmanAbilityEffects extends AbilityEffectsHelper {
@@ -60,10 +62,10 @@ public class MarksmanAbilityEffects extends AbilityEffectsHelper {
 
         OngoingAbilityEffect steadyAimEffect = new OngoingAbilityEffect(
                 "steady aim",
-                new HashMap<>(){{
-                    put(PlayerStat.CRIT_CHANCE, 30.0);
-                    put(PlayerStat.SPEED, -50.0);
-                }},
+                List.of(
+                        new CustomEffect(PlayerStat.CRIT_CHANCE, 30, -1),
+                        new CustomEffect(PlayerStat.SPEED, -50, -1)
+                ),
                 steadyAimRunnable,
                 0,
                 1

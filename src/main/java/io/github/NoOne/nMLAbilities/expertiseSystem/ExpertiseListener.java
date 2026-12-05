@@ -63,7 +63,7 @@ public class ExpertiseListener implements Listener {
         Player player = event.getPlayer();
         ItemStack[] selectedAbilities = selectedAbilitiesManager.getSelectedAbilities(event.getPlayer().getUniqueId()).getSelectedAbilitiesArray();
         ItemStack ability = event.getAbility();
-        boolean toggleState = AbilityItemManager.getToggleState(ability);
+        boolean toggleState = event.isToggleState();
 
         if (event.getAbilityClass().equals("expertise") && Arrays.asList(selectedAbilities).contains(ability)) {
             switch (AbilityItemManager.getRawAbilityName(ability)) {
@@ -116,7 +116,7 @@ public class ExpertiseListener implements Listener {
     @EventHandler
     public void giveExpertiseExp(UseAbilityEvent event) {
         int combinedLevel = 0; // the level of all the combined levels of the expertise requirements
-        int expForSkill = 5;
+        int expForSkill = 1;
         HashMap<Expertise, Integer> requirements = AbilityItemManager.getExpertiseRequirements(event.getAbility());
         HashMap<Expertise, Double> expertisePercents = new HashMap<>(); // a hashmap that sets the % multiplier for exp for each expertise of that ability
 
@@ -141,7 +141,7 @@ public class ExpertiseListener implements Listener {
             Player player = event.getPlayer();
             Skills skills = saveSkillsManager.getSkills(player.getUniqueId());
             int expertiseLevel = skills.getSkillLevel(event.getSkill());
-            int prevLevel = Math.max(expertiseLevel - (int) event.getChange(), 1);
+            int prevLevel = Math.max(expertiseLevel - event.getChange(), 1);
             String color = expertise.toChatColor();
             String boldColor = color + "§l";
             String unlockedLock = boldColor + "\uD83D\uDD13";
