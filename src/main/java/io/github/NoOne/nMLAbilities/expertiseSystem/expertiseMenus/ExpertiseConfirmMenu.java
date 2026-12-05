@@ -43,7 +43,7 @@ public class ExpertiseConfirmMenu extends Menu {
         switch (event.getSlot()) {
             case 11 -> {
                 if (expertise1.isSimilar(AbilityItemManager.cooldownItem())) {
-                    player.sendMessage("§c⚠ §nWait for this ability to go off cooldownSystem.§r§c ⚠");
+                    player.sendMessage("§cWait for this ability to go off cooldown.");
                     return;
                 }
 
@@ -53,7 +53,7 @@ public class ExpertiseConfirmMenu extends Menu {
             }
             case 13 -> {
                 if (expertise2.isSimilar(AbilityItemManager.cooldownItem())) {
-                    player.sendMessage("§c⚠ §nWait for this ability to go off cooldownSystem.§r§c ⚠");
+                    player.sendMessage("§cWait for this ability to go off cooldown.");
                     return;
                 }
 
@@ -63,7 +63,7 @@ public class ExpertiseConfirmMenu extends Menu {
             }
             case 15 -> {
                 if (expertise3.isSimilar(AbilityItemManager.cooldownItem())) {
-                    player.sendMessage("§c⚠ §nWait for this ability to go off cooldownSystem.§r§c ⚠");
+                    player.sendMessage("§cWait for this ability to go off cooldown.");
                     return;
                 }
 
