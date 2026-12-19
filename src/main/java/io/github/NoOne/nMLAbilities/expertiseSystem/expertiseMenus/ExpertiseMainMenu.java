@@ -94,7 +94,7 @@ public class ExpertiseMainMenu extends Menu {
     }
 
     private ItemStack createExpertiseButton(Skill skill) {
-        double percent = skills.calculateExpPercent(skill) * 100.0;
+        double percent = skills.getSkillExp(skill);
         Material material = switch (skill) {
             case SOLDIER -> Material.DIAMOND_SWORD;
             case ASSASSIN -> Material.BLACK_WOOL;

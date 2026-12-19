@@ -111,7 +111,7 @@
         <dependency>
             <groupId>com.github.Somebodys-home</groupId>
             <artifactId>NMLItems</artifactId>
-            <version>525fcfeaff</version>
+            <version>2ee245713f</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
