@@ -1,6 +1,5 @@
 package io.github.NoOne.nMLAbilities.expertiseSystem.expertiseMenus;
 
-import io.github.NoOne.menuSystem.Menu;
 import io.github.NoOne.nMLAbilities.NMLAbilities;
 import io.github.NoOne.nMLAbilities.expertiseSystem.annulled.AnnulledMenu;
 import io.github.NoOne.nMLAbilities.expertiseSystem.assassin.AssassinMenu;
@@ -14,6 +13,7 @@ import io.github.NoOne.nMLAbilities.expertiseSystem.shieldHero.ShieldHeroMenu;
 import io.github.NoOne.nMLAbilities.expertiseSystem.soldier.SoldierMenu;
 import io.github.NoOne.nMLAbilities.expertiseSystem.sorcerer.SorcererMenu;
 import io.github.NoOne.nMLItems.ItemCreator;
+import io.github.NoOne.nMLMenus.Menu;
 import io.github.NoOne.nMLSkills.skillSystem.Skill;
 import io.github.NoOne.nMLSkills.skillSystem.Skills;
 import org.bukkit.Material;

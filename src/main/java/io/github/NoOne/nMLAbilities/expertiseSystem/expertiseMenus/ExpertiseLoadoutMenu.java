@@ -1,12 +1,12 @@
 package io.github.NoOne.nMLAbilities.expertiseSystem.expertiseMenus;
 
-import io.github.NoOne.menuSystem.Menu;
 import io.github.NoOne.nMLAbilities.NMLAbilities;
 import io.github.NoOne.nMLAbilities.abilitySystem.AbilityItemManager;
 import io.github.NoOne.nMLAbilities.abilitySystem.cooldownSystem.CooldownManager;
 import io.github.NoOne.nMLAbilities.abilitySystem.saveAbilities.AbilityChangeEvent;
 import io.github.NoOne.nMLAbilities.expertiseSystem.ExpertiseAbilityItemMaker;
 import io.github.NoOne.nMLItems.ItemCreator;
+import io.github.NoOne.nMLMenus.Menu;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -30,7 +30,7 @@ public class ExpertiseLoadoutMenu extends Menu {
 
     public ExpertiseLoadoutMenu(NMLAbilities nmlAbilities, Player player) {
         super(player);
-        player = playerMenuUtility.getOwner();
+        player = player;
         this.nmlAbilities = nmlAbilities;
         this.expertise1 = player.getInventory().getItem(1);
         this.expertise2 = player.getInventory().getItem(2);

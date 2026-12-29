@@ -1,9 +1,9 @@
 package io.github.NoOne.nMLAbilities.expertiseSystem.expertiseMenus;
 
-import io.github.NoOne.menuSystem.Menu;
 import io.github.NoOne.nMLAbilities.abilitySystem.AbilityItemManager;
 import io.github.NoOne.nMLAbilities.abilitySystem.saveAbilities.AbilityChangeEvent;
 import io.github.NoOne.nMLItems.ItemCreator;
+import io.github.NoOne.nMLMenus.Menu;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;

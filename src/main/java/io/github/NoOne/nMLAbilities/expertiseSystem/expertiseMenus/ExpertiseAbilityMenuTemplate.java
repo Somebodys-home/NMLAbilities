@@ -1,11 +1,11 @@
 package io.github.NoOne.nMLAbilities.expertiseSystem.expertiseMenus;
 
-import io.github.NoOne.menuSystem.Menu;
 import io.github.NoOne.nMLAbilities.NMLAbilities;
 import io.github.NoOne.nMLAbilities.abilitySystem.AbilityItemManager;
 import io.github.NoOne.nMLAbilities.abilitySystem.saveAbilities.SelectedAbilities;
 import io.github.NoOne.nMLAbilities.expertiseSystem.ExpertiseAbilityItemHelper;
 import io.github.NoOne.nMLItems.ItemCreator;
+import io.github.NoOne.nMLMenus.Menu;
 import io.github.NoOne.nMLSkills.skillSystem.Skills;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -30,8 +30,8 @@ public class ExpertiseAbilityMenuTemplate extends Menu {
         this.nmlAbilities = nmlAbilities;
         this.clickedItem = clickedItem;
         this.expertiseAbilityItemHelper = expertiseAbilityItemHelper;
-        selectedAbilities = nmlAbilities.getSelectedAbilitiesManager().getSelectedAbilities(playerMenuUtility.getOwner().getUniqueId());
-        skills = nmlAbilities.getSaveSkillsManager().getSkills(playerMenuUtility.getOwner().getUniqueId());
+        selectedAbilities = nmlAbilities.getSelectedAbilitiesManager().getSelectedAbilities(player.getUniqueId());
+        skills = nmlAbilities.getSaveSkillsManager().getSkills(player.getUniqueId());
     }
 
     @Override
@@ -55,14 +55,14 @@ public class ExpertiseAbilityMenuTemplate extends Menu {
             new ExpertiseMainMenu(nmlAbilities, player).open();
         } else if (AbilityItemManager.isAnAbility(selected)) {
             if (selectedAbilities.hasAbility(selected)) {
-                playerMenuUtility.getOwner().sendMessage("§c⚠ §nYou already have this ability!§r§c ⚠");
-                playerMenuUtility.getOwner().playSound(playerMenuUtility.getOwner(), Sound.BLOCK_NOTE_BLOCK_BASS, 2f, .5f);
+                player.sendMessage("§c⚠ §nYou already have this ability!§r§c ⚠");
+                player.playSound(player, Sound.BLOCK_NOTE_BLOCK_BASS, 2f, .5f);
                 return;
             }
 
             if (!AbilityItemManager.meetsExpertiseRequirements(skills, selected)) {
-                playerMenuUtility.getOwner().sendMessage("§c⚠ §nYou're too inexperienced for this ability!§r§c ⚠");
-                playerMenuUtility.getOwner().playSound(playerMenuUtility.getOwner(), Sound.BLOCK_NOTE_BLOCK_BASS, 2f, .5f);
+                player.sendMessage("§c⚠ §nYou're too inexperienced for this ability!§r§c ⚠");
+                player.playSound(player, Sound.BLOCK_NOTE_BLOCK_BASS, 2f, .5f);
                 return;
             }
 

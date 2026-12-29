@@ -1,6 +1,5 @@
 package io.github.NoOne.nMLAbilities;
 
-import io.github.NoOne.menuSystem.MenuListener;
 import io.github.NoOne.nMLAbilities.abilitySystem.AbilityListener;
 import io.github.NoOne.nMLAbilities.abilitySystem.abilityEffects.AbilityEffectsTracker;
 import io.github.NoOne.nMLAbilities.abilitySystem.cooldownSystem.CooldownManager;
@@ -42,11 +41,10 @@ public class NMLAbilities extends JavaPlugin {
         CooldownManager.start();
         AbilityEffectsTracker.startDisplayTracker();
 
-        getCommand("expertise").setExecutor(new ExpertiseCommand(this));
-        getCommand("setRotation").setExecutor(new SetRotationCommand());
-        getServer().getPluginManager().registerEvents(new MenuListener(), this);
         getServer().getPluginManager().registerEvents(new AbilityListener(this), this);
         getServer().getPluginManager().registerEvents(new ExpertiseListener(this), this);
+        getCommand("expertise").setExecutor(new ExpertiseCommand(this));
+        getCommand("setRotation").setExecutor(new SetRotationCommand());
     }
 
     @Override
