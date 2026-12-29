@@ -84,8 +84,8 @@
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
         <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/somebodys-home/*</url> <!-- This allows access to all packages/repos under somebodys-home -->
         </repository>
     </repositories>
 
@@ -103,67 +103,68 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>MenuSystem</artifactId>
-            <version>2874d1bb00</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlconfig</artifactId>
+            <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLConfig</artifactId>
-            <version>4460f2fe0e</version>
-        </dependency>
-        <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLDamages</artifactId>
-            <version>7dedbcff99</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlmenus</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLEnergy</artifactId>
-            <version>728a0c1446</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmldamages</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLItems</artifactId>
-            <version>2ee245713f</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlenergy</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLShields</artifactId>
-            <version>1b46ca0411</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlitems</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLPlayerStats</artifactId>
-            <version>8883bb4a53</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlshields</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLSkills</artifactId>
-            <version>a7a981fc11</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlplayerstats</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLWeapons</artifactId>
-            <version>c2500d9a71</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlskills</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLAcrobatics</artifactId>
-            <version>d76d6ecbb3</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlweapons</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.github.Somebodys-home</groupId>
-            <artifactId>NMLEffects</artifactId>
-            <version>9a8565e450</version>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmlacrobatics</artifactId>
+            <version>1.0-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.github.NoOne</groupId>
+            <artifactId>nmleffects</artifactId>
+            <version>1.0-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

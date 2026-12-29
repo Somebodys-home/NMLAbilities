@@ -35,7 +35,6 @@ public class NMLAbilities extends JavaPlugin {
         guardingSystem = JavaPlugin.getPlugin(NMLShields.class).getGuardingSystem();
 
         selectedAbilitiesConfig = new ConfigTemplate(this, "abilities");
-        selectedAbilitiesConfig.loadConfig();
 
         selectedAbilitiesManager = new SelectedAbilitiesManager(this);
         selectedAbilitiesManager.loadSelectedAbilitiesFromConfig();
