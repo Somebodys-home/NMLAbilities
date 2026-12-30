@@ -3,6 +3,7 @@ package io.github.NoOne.nMLAbilities.expertiseSystem;
 import io.github.NoOne.nMLAbilities.abilitySystem.AbilityItemManager;
 import io.github.NoOne.nMLAbilities.abilitySystem.abilityUse.AbilityPrerequisite;
 import io.github.NoOne.nMLItems.ItemCreator;
+import io.github.NoOne.nMLItems.LoreFormatter;
 import io.github.NoOne.nMLItems.enums.ItemType;
 import io.github.NoOne.nMLSkills.skillSystem.Skills;
 import org.bukkit.Material;
@@ -34,6 +35,7 @@ public class ExpertiseAbilityItemMaker {
         Expertise firstExpertiseRequirement = expertiseRequirements.entrySet().iterator().next().getKey();
         Material abilityMaterial = firstExpertiseRequirement.toMaterial();
         ArrayList<String> lore = new ArrayList<>();
+        List<String> descriptionList = LoreFormatter.colorLore(LoreFormatter.linebreak(description, 34), "§7");
 
         if (!meetsRequirements) {
             abilityMaterial = Material.BARRIER;
@@ -56,7 +58,7 @@ public class ExpertiseAbilityItemMaker {
 
         // description
         lore.add("");
-        lore.addAll(linebreak(description));
+        lore.addAll(descriptionList);
         lore.add("");
 
         // prerequisites
@@ -95,16 +97,16 @@ public class ExpertiseAbilityItemMaker {
         lore.add("§fCost: §6" + cost + "⚡");
 
         if (damage != null) {
-            lore.add("§b§l-----------Damage-----------");
+            lore.add("§b§l----------Damage----------");
             lore.addAll(damage);
         }
 
         if (effects != null) {
-            lore.add("§b§l-----------Effects-----------");
+            lore.add("§b§l----------Effects----------");
             lore.addAll(effects);
         }
 
-        lore.add("§b§l-----------Weapons----------");
+        lore.add("§b§l----------Weapons---------");
 
         if (weapons == null) {
             lore.add("§e- (None)");
@@ -136,56 +138,12 @@ public class ExpertiseAbilityItemMaker {
         AbilityItemManager.setExpertiseKeys(expertiseItem, cooldown, cost, toggleable);
         AbilityItemManager.setExpertiseRequirements(expertiseItem, expertiseRequirements);
         AbilityItemManager.setWeaponsForAbility(expertiseItem, weapons);
-        AbilityItemManager.setDescription(expertiseItem, linebreak(description));
+        AbilityItemManager.setDescription(expertiseItem, descriptionList);
 
         if (prerequisites != null) {
             AbilityItemManager.setPrerequisites(expertiseItem, prerequisites);
         }
 
         return expertiseItem;
-    }
-
-    private static ArrayList<String> linebreak(String string) {
-        ArrayList<String> breaks = new ArrayList<>();
-
-        for (String string2 : string.split("\n")) {
-            int startingIndex = 0;
-
-            while (startingIndex < string2.length()) {
-                // the ending index of the current string break is 36 characters or the length of the string
-                int end = Math.min(string2.length(), startingIndex + 36);
-
-                // if there's more to the string, and it doesn't end on a space, move the end to the previous word
-                if (end < string2.length() && string2.charAt(end) != ' ') {
-                    int lastSpace = string2.lastIndexOf(' ', end);
-
-                    if (lastSpace > startingIndex) {
-                        end = lastSpace;
-                    }
-                }
-
-                // actually getting that chunk of the string and making it gray
-                String chunk = "§7" + string2.substring(startingIndex, end).trim();
-
-                // censoring swear words in abilities
-                while (chunk.contains("&k")) {
-                    int censorIndex = chunk.indexOf("&k");
-                    String tempChunk = chunk.substring(censorIndex);
-                    String censorWord = tempChunk.substring(0, tempChunk.indexOf(" ")); // the idea is the censored word would be "&kblah ", for example
-                    String censoredWord = censorWord.replace("&", "§") + "§r§7";
-
-                    chunk = chunk.replace(censorWord, censoredWord);
-                }
-
-                breaks.add(chunk);
-                startingIndex = end;
-
-                while (startingIndex < string2.length() && string2.charAt(startingIndex) == ' ') {
-                    startingIndex++;
-                }
-            }
-        }
-
-        return breaks;
     }
 }

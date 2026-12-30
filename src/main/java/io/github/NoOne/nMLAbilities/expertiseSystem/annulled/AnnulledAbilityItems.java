@@ -1,10 +1,10 @@
 package io.github.NoOne.nMLAbilities.expertiseSystem.annulled;
 
-import io.github.NoOne.nMLDamages.enums.DamageType;
 import io.github.NoOne.nMLAbilities.expertiseSystem.Expertise;
 import io.github.NoOne.nMLAbilities.expertiseSystem.ExpertiseAbilityItemHelper;
 import io.github.NoOne.nMLAbilities.expertiseSystem.ExpertiseAbilityItemMaker;
 import io.github.NoOne.nMLAbilities.expertiseSystem.primordial.PrimordialAbilityItems;
+import io.github.NoOne.nMLDamages.enums.DamageType;
 import io.github.NoOne.nMLSkills.skillSystem.Skills;
 import org.bukkit.inventory.ItemStack;
 
@@ -24,7 +24,7 @@ public class AnnulledAbilityItems extends ExpertiseAbilityItemHelper {
                 new HashMap<>(){{
                     put(Expertise.ANNULLED, 50);
                 }},
-                "...it's a black hole. It pulls in and spaghettifies things; I don't need to spell this out for you.",
+                "...it's a black hole. It pulls in and spaghettifies things; I shouldn't have to spell this out for you.",
                 null,
                 false,
                 "Area",
